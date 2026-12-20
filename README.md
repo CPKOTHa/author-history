@@ -23,6 +23,12 @@ src/AuthorHistory.java      the solution
 Requirements: **JDK 8 or later**, plus the [Gson](https://github.com/google/gson)
 jar for JSON parsing.
 
+Clone the repository:
+
+```bash
+git clone https://github.com/CPKOTHa/author-history.git && cd author-history
+```
+
 Download Gson into `lib/`:
 
 ```bash
@@ -53,8 +59,6 @@ Good authors to try: `epaga` has an about text and 3 articles, and
   it stops after page 1.
 - `text` returns a field's value, or `null` when it is missing, null or
   empty, so the title rule is just "title, else story_title, else skip".
-- The HTTP call goes through the small `HttpFetcher` interface, so tests
-  supply canned responses instead of hitting the network.
 
 ## Known limitations
 
@@ -64,3 +68,5 @@ Good authors to try: `epaga` has an about text and 3 articles, and
 - A whitespace-only `about`, `title` or `story_title` is treated as empty.
 - If the user query returns several records, each non-empty `about` is added.
   Usernames are expected to be unique.
+- No automated tests are included. The code was checked by running it
+  against the live API (`epaga`: 4 lines, `coloneltcb`: 15 lines across 2 pages).
